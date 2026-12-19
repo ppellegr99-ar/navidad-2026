@@ -92,6 +92,7 @@
       text-align: center;
     }
 
+    /* Secciones generales */
     .section {
       margin-top: 10px;
       padding: 10px;
@@ -104,7 +105,6 @@
       overflow: hidden;
     }
 
-    /* Borde decorativo tipo marco */
     .section::before {
       content: "";
       position: absolute;
@@ -112,6 +112,16 @@
       border-radius: 12px;
       border: 2px dashed rgba(179,0,0,0.18);
       pointer-events: none;
+    }
+
+    /* SECCIÓN VER POR PERSONA – más destacada */
+    .section-personas {
+      background: rgba(237, 250, 240, 0.96);
+      border: 1px solid rgba(22,91,51,0.35);
+    }
+
+    .section-personas::before {
+      border-color: rgba(22,91,51,0.35);
     }
 
     .items-list {
@@ -127,11 +137,32 @@
       border-left: 3px solid #cfa97b;
     }
 
+    /* Ítems de selección (por persona) más resaltados */
+    .item-person {
+      background: #e9f8ee;
+      border-left: 4px solid #165b33;
+      box-shadow: 0 0 0 1px rgba(22,91,51,0.15);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .item-person-icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffdd55 0, #ff7777 40%, #b30000 100%);
+      box-shadow: 0 0 4px rgba(179,0,0,0.6);
+      flex-shrink: 0;
+    }
+
     .person-title {
-      font-weight: 600;
-      margin: 6px 0 2px;
-      font-size: 0.95rem;
-      color: #165b33;
+      font-weight: 700;
+      margin: 8px 0 2px;
+      font-size: 0.96rem;
+      color: #0b3b20;
+      border-bottom: 1px solid rgba(22,91,51,0.25);
+      padding-bottom: 2px;
     }
 
     .tag {
@@ -221,7 +252,7 @@
     Tocá uno o varios nombres para ver qué tiene que traer cada uno
   </div>
 
-  <div class="section">
+  <div class="section section-personas">
     <h2>Ver por persona</h2>
     <div id="peopleContainer" class="people-container">
       <button type="button" class="person-btn" data-person="Clau">
@@ -381,14 +412,24 @@
 
         if (items.length === 0) {
           var noItem = document.createElement("div");
-          noItem.className = "item";
-          noItem.textContent = "Sin ítems asignados todavía.";
+          noItem.className = "item item-person";
+          var icon = document.createElement("div");
+          icon.className = "item-person-icon";
+          var text = document.createElement("span");
+          text.textContent = "Sin ítems asignados todavía.";
+          noItem.appendChild(icon);
+          noItem.appendChild(text);
           personItemsDiv.appendChild(noItem);
         } else {
           for (var j = 0; j < items.length; j++) {
             var div = document.createElement("div");
-            div.className = "item";
-            div.textContent = items[j];
+            div.className = "item item-person";
+            var icon = document.createElement("div");
+            icon.className = "item-person-icon";
+            var text = document.createElement("span");
+            text.textContent = items[j];
+            div.appendChild(icon);
+            div.appendChild(text);
             personItemsDiv.appendChild(div);
           }
         }
