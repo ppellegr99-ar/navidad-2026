@@ -1,8 +1,8 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Lista Navidad 2026 - iPhone</title>
+  <title>Navidad 2026 - Qué trae cada uno</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
     :root {
@@ -10,65 +10,129 @@
       font-size: 16px;
     }
 
-
     body {
       margin: 0;
       padding: 12px;
-      background: #f8f5f2;
+      /* Fondo navideño suave */
+      background: radial-gradient(circle at top, #fffdf5 0, #f5efe5 40%, #e2f0ff 100%);
       color: #222;
     }
-
 
     h1, h2, h3 {
       margin: 6px 0;
       text-align: center;
     }
 
-
-    h1 { font-size: 1.3rem; }
-    h2 { font-size: 1.05rem; }
-    h3 { font-size: 0.98rem; margin-top: 12px; }
-
-
-    .section {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 10px;
-      background: #ffffff;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    h1 {
+      font-size: 1.5rem;
+      color: #b30000;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.15);
     }
 
+    h2 {
+      font-size: 1.1rem;
+      color: #165b33;
+    }
+
+    h3 {
+      font-size: 0.98rem;
+      margin-top: 12px;
+      color: #0b3b20;
+    }
+
+    /* “Guirnalda” superior */
+    .header {
+      position: relative;
+      padding: 10px 10px 4px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #b30000, #165b33);
+      color: #fff;
+      text-align: center;
+      margin-bottom: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    .header h1 {
+      margin: 0;
+      color: #fff;
+      font-size: 1.4rem;
+    }
+
+    .header small {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    .lights {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .light {
+      width: 10px;
+      height: 16px;
+      border-radius: 50% 50% 45% 45%;
+      background: #ffdd55;
+      box-shadow: 0 0 5px rgba(255, 221, 85, 0.9);
+    }
+
+    .light:nth-child(2n) { background: #ff7777; box-shadow: 0 0 5px rgba(255, 119, 119, 0.9); }
+    .light:nth-child(3n) { background: #77dd77; box-shadow: 0 0 5px rgba(119, 221, 119, 0.9); }
+    .light:nth-child(4n) { background: #77bbff; box-shadow: 0 0 5px rgba(119, 187, 255, 0.9); }
 
     .subtitle {
       font-size: 0.85rem;
-      color: #666;
-      margin-top: 4px;
+      color: #555;
+      margin: 6px 0 0;
       font-style: italic;
       text-align: center;
     }
 
+    .section {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      border: 1px solid rgba(255,255,255,0.8);
+      backdrop-filter: blur(3px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Borde decorativo tipo marco */
+    .section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      border: 2px dashed rgba(179,0,0,0.18);
+      pointer-events: none;
+    }
 
     .items-list {
       margin-top: 8px;
       font-size: 0.9rem;
     }
 
-
     .item {
-      margin: 2px 0;
-      padding: 4px 6px;
-      border-radius: 6px;
-      background: #f3f0eb;
+      margin: 3px 0;
+      padding: 5px 7px;
+      border-radius: 8px;
+      background: #f8f2ea;
+      border-left: 3px solid #cfa97b;
     }
-
 
     .person-title {
       font-weight: 600;
       margin: 6px 0 2px;
       font-size: 0.95rem;
-      color: #555;
+      color: #165b33;
     }
-
 
     .tag {
       display: inline-block;
@@ -80,93 +144,138 @@
       margin-left: 4px;
     }
 
-
     .footer {
       margin-top: 10px;
       text-align: center;
-      font-size: 0.85rem;
-      color: #777;
+      font-size: 0.9rem;
+      color: #165b33;
+      font-weight: 600;
     }
 
-
-    /* BOTONES PERSONA */
+    /* BOTONES PERSONA CON ESTILO NAVIDEÑO */
     .people-container {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 6px;
+      margin-top: 8px;
       justify-content: center;
     }
-
 
     .person-btn {
       padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid #b9a894;
-      background: #f4ede3;
+      background: #fdf7f0;
       font-size: 0.85rem;
       cursor: pointer;
       -webkit-user-select: none;
       user-select: none;
       white-space: nowrap;
       touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
+    .person-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #b30000;
+    }
 
     .person-btn.active {
-      background: #cfa97b;
-      border-color: #b28755;
+      background: linear-gradient(135deg, #b30000, #165b33);
+      border-color: #8b1b1b;
       color: #fff;
       font-weight: 600;
     }
 
+    .person-btn.active .person-dot {
+      background: #ffdd55;
+    }
 
     @media (min-width: 768px) {
       body {
-        max-width: 600px;
-        margin: 0 auto;
+        max-width: 640px;
+        margin: 0 auto 16px;
       }
     }
   </style>
 </head>
 <body>
-  <h1>Navideño 24 y 25 de diciembre 2026</h1>
-  <div class="subtitle">Versión iPhone – tocá uno o varios nombres para ver qué trae cada uno</div>
+  <div class="header">
+    <h1>Navidad 2026 en Familia</h1>
+    <small>24 y 25 de diciembre – Lista de quién trae qué</small>
+    <div class="lights">
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+    </div>
+  </div>
 
+  <div class="subtitle">
+    Tocá uno o varios nombres para ver qué tiene que traer cada uno
+  </div>
 
   <div class="section">
     <h2>Ver por persona</h2>
     <div id="peopleContainer" class="people-container">
-      <button type="button" class="person-btn" data-person="Clau">Clau</button>
-      <button type="button" class="person-btn" data-person="Fer">Fer</button>
-      <button type="button" class="person-btn" data-person="Gasti">Gasti</button>
-      <button type="button" class="person-btn" data-person="Luli">Luli</button>
-      <button type="button" class="person-btn" data-person="Lu">Lu</button>
-      <button type="button" class="person-btn" data-person="Pabli">Pabli</button>
-      <button type="button" class="person-btn" data-person="Maruchi">Maruchi</button>
-      <button type="button" class="person-btn" data-person="Juli">Juli</button>
-      <button type="button" class="person-btn" data-person="Maru">Maru</button>
-      <button type="button" class="person-btn" data-person="SantiTomi">Santi / Tomi</button>
-      <button type="button" class="person-btn" data-person="LuliRober">Luli / Rober</button>
-      <button type="button" class="person-btn" data-person="SofiFede">Sofi / Fede</button>
-      <button type="button" class="person-btn" data-person="FerPabli">Fer + Pabli (25 bebidas)</button>
+      <button type="button" class="person-btn" data-person="Clau">
+        <span class="person-dot"></span> Clau
+      </button>
+      <button type="button" class="person-btn" data-person="Fer">
+        <span class="person-dot"></span> Fer
+      </button>
+      <button type="button" class="person-btn" data-person="Gasti">
+        <span class="person-dot"></span> Gasti
+      </button>
+      <button type="button" class="person-btn" data-person="Luli">
+        <span class="person-dot"></span> Luli
+      </button>
+      <button type="button" class="person-btn" data-person="Lu">
+        <span class="person-dot"></span> Lu
+      </button>
+      <button type="button" class="person-btn" data-person="Pabli">
+        <span class="person-dot"></span> Pabli
+      </button>
+      <button type="button" class="person-btn" data-person="Maruchi">
+        <span class="person-dot"></span> Maruchi
+      </button>
+      <button type="button" class="person-btn" data-person="Juli">
+        <span class="person-dot"></span> Juli
+      </button>
+      <button type="button" class="person-btn" data-person="Maru">
+        <span class="person-dot"></span> Maru
+      </button>
+      <button type="button" class="person-btn" data-person="SantiTomi">
+        <span class="person-dot"></span> Santi / Tomi
+      </button>
+      <button type="button" class="person-btn" data-person="LuliRober">
+        <span class="person-dot"></span> Luli / Rober
+      </button>
+      <button type="button" class="person-btn" data-person="SofiFede">
+        <span class="person-dot"></span> Sofi / Fede
+      </button>
+      <button type="button" class="person-btn" data-person="FerPabli">
+        <span class="person-dot"></span> Fer + Pabli (25 bebidas)
+      </button>
     </div>
-
 
     <div id="personItems" class="items-list"></div>
   </div>
 
-
   <div class="section">
     <h2>Resumen general</h2>
-
 
     <h3>24 de diciembre – Pre cena</h3>
     <div class="item">Tragos: Gin Tonic / Campari o Aperol / Fernet</div>
     <div class="item">Queso untable rebozado</div>
     <div class="item">Talitas <span class="tag">Lu</span></div>
     <div class="item">Nachos con guacamole</div>
-
 
     <h3>24 de diciembre – Entrada</h3>
     <div class="item">Huevos rellenos <span class="tag">Clau / Fer</span></div>
@@ -178,11 +287,9 @@
     <div class="item">Mayonesa de ajo <span class="tag">Luli</span></div>
     <div class="item">Alioli <span class="tag">Luli</span></div>
 
-
     <h3>24 de diciembre – Plato principal</h3>
     <div class="item">Entrañas “a lo Pablito” <span class="tag">Pabli</span></div>
     <div class="item">Papas y boniatos al horno <span class="tag">Maruchi</span></div>
-
 
     <h3>24 de diciembre – Postre</h3>
     <div class="item">Tiramisú <span class="tag">Juli</span></div>
@@ -191,7 +298,6 @@
     <div class="item">Confituras navideñas <span class="tag">Clau</span></div>
     <div class="item">Lo que sobra del 24 (para el 25)</div>
 
-
     <h3>25 de diciembre – Mediodía</h3>
     <div class="item">Bebidas varias (incluye sidras) <span class="tag">Fer / Pabli</span></div>
     <div class="item">Vinos y champagne <span class="tag">Santi / Tomi</span></div>
@@ -199,11 +305,9 @@
     <div class="item">Bizcochos de queso y grisines “La Norma” <span class="tag">[por asignar]</span></div>
   </div>
 
-
   <div class="footer">
-    ¡Hermoso estar todos juntos! – Versión iPhone
+    ¡Hermoso estar todos juntos!
   </div>
-
 
   <script>
     // Datos por persona
@@ -262,21 +366,17 @@
       ]
     };
 
-
     var peopleContainer = document.getElementById("peopleContainer");
     var personItemsDiv = document.getElementById("personItems");
-
 
     function renderSelected() {
       var activeButtons = peopleContainer.getElementsByClassName("active");
       personItemsDiv.innerHTML = "";
 
-
       if (activeButtons.length === 0) {
         personItemsDiv.innerHTML = "<div class='subtitle'>Tocá uno o varios nombres de arriba.</div>";
         return;
       }
-
 
       for (var i = 0; i < activeButtons.length; i++) {
         var btn = activeButtons[i];
@@ -284,12 +384,10 @@
         var label = btn.textContent.trim();
         var items = personData[key] || [];
 
-
         var title = document.createElement("div");
         title.className = "person-title";
         title.textContent = label;
         personItemsDiv.appendChild(title);
-
 
         if (items.length === 0) {
           var noItem = document.createElement("div");
@@ -307,8 +405,7 @@
       }
     }
 
-
-    // Asignar onclick simple a cada botón (mayor compatibilidad en iOS)
+    // onclick simple en cada botón (muy compatible)
     var buttons = peopleContainer.getElementsByClassName("person-btn");
     for (var k = 0; k < buttons.length; k++) {
       buttons[k].onclick = function () {
@@ -320,7 +417,6 @@
         renderSelected();
       };
     }
-
 
     // Estado inicial
     renderSelected();
